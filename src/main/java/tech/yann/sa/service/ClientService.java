@@ -5,6 +5,7 @@ import tech.yann.sa.entity.Client;
 import tech.yann.sa.repository.ClientRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ClientService {
@@ -20,8 +21,26 @@ public class ClientService {
         return this.clientRepository.findAll();
     }
 
-    public void addClient(Client client) {
-        this.clientRepository.save(client);
+    public Client addClient(Client client) {
+
+        List<Client> alreadyClient = this.clientRepository.findByEmail(client.getEmail());
+        if(alreadyClient.isEmpty()){
+            this.clientRepository.save(client);
+            return client;
+        }else{
+            return null;
+        }
+
+
+    }
+
+//    public Client alreadyClient(Client client){
+//        Client alreadyClient = this.clientRepository.findByEmail(client.getEmail()); //returns null if not... I guess
+//        return alreadyClient;
+//    }
+
+    public Optional<Client> findClientById(int id) {
+        return this.clientRepository.findById(id);
 
     }
 }

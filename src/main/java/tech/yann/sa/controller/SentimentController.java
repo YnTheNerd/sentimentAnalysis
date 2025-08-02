@@ -35,4 +35,26 @@ public class SentimentController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(sentiment);
     }
+
+    //find a sentiment by its id
+    @GetMapping("/{id}")
+    public ResponseEntity<Sentiment> findSentimentById(@PathVariable int id){
+        Sentiment foundSentiment = this.sentimentService.findSentimentById(id); // returns Sentiment Object if found, null if not.
+
+        return new ResponseEntity<>(foundSentiment, HttpStatus.FOUND);
+    }
+
+    //find the client of a given sentiment by its id
+    @GetMapping("/{sentimentId}/client")//{clientId}")
+    public ResponseEntity<Client> findSentimentOfClientById(@PathVariable int sentimentId){//,@PathVariable int clientId){
+        Sentiment foundSentiment = this.sentimentService.findSentimentById(sentimentId); // returns Sentiment Object if found, null if not.
+
+        //if sentiment does not exist at all
+        if(foundSentiment==null){
+            return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+        }else{
+            //sentiment does exist now we return the client associated to it
+            return new ResponseEntity<>(foundSentiment.getClient(), HttpStatus.FOUND);
+        }
+    }
 }

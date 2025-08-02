@@ -6,6 +6,7 @@ import tech.yann.sa.entity.Sentiment;
 import tech.yann.sa.repository.SentimentRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class SentimentService {
@@ -23,5 +24,16 @@ public class SentimentService {
 
     public void addSentiment(Sentiment sentiment) {
         this.sentimentRepository.save(sentiment);
+    }
+
+    public Sentiment findSentimentById(int id) {
+        Optional<Sentiment> sentimentOptional = this.sentimentRepository.findById(id);
+        if(sentimentOptional.isPresent()){
+            return sentimentOptional.get();
+
+        }else{
+            return null;
+        }
+
     }
 }

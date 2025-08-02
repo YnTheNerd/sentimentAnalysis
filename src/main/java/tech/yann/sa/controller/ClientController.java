@@ -8,6 +8,7 @@ import tech.yann.sa.repository.ClientRepository;
 import tech.yann.sa.service.ClientService;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("api/client")
@@ -29,9 +30,26 @@ public class ClientController {
     @PostMapping
     public ResponseEntity<Client> addClient(@RequestBody Client client){
 
-        this.clientService.addClient(client);
+        Client clientToAdd = this.clientService.addClient(client);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(client);
+        if(clientToAdd!=null){
+            return ResponseEntity.status(HttpStatus.CREATED).body(client);
+        }else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Optional<Client>> findClientById(@PathVariable int id){
+        Optional<Client> foundClient = this.clientService.findClientById(id);
+        if(foundClient.isPresent()){
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body(foundClient);
+        }else{
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+
+
     }
 
 

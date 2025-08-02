@@ -13,21 +13,30 @@ public class Sentiment {
     @Column(length = 50)
     private String text;
 
-    @Column(length = 10)
-    private String type;
+
+    private TypeSentiment type;
 
     @ManyToOne
-    @JoinColumn(name="client_id",referencedColumnName = "id")//,nullable = false)
-    private Client client;
+    @JoinColumn(name="client_id",referencedColumnName = "id",nullable = false) /*Table will have a column {name} referencing the */
+    private Client client;                                            /* {referencedColumnName} attribute of the client object*/
+                                                                    /*  JPA will manage the implementation. Worry no more  01/08/2025 13h59 yn*/
 
     public Sentiment() {
     }
 
-    public Sentiment(int id, String text, String type, Client client) {
+    public Sentiment(int id, String text, TypeSentiment type, Client client) {
         this.id = id;
         this.text = text;
         this.type = type;
         this.client = client;
+    }
+
+    public TypeSentiment getType() {
+        return type;
+    }
+
+    public void setType(TypeSentiment type) {
+        this.type = type;
     }
 
     public String getText() {
@@ -46,13 +55,7 @@ public class Sentiment {
         this.id = id;
     }
 
-    public String getType() {
-        return type;
-    }
 
-    public void setType(String type) {
-        this.type = type;
-    }
 
     public Client getClient() {
         return client;
